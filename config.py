@@ -1,7 +1,7 @@
 class Config:
-    MYSQL_HOST = "localhost"
+    MYSQL_HOST = "mysql.railway.internal"
     MYSQL_USER = "root"
-    MYSQL_PASSWORD = ""   # XAMPP default password empty
-    MYSQL_DB = "campus_cart"
+    MYSQL_PASSWORD = "BkDqMLHkkyDtJsAnhnwqFLSzaTKaGRbk"   # XAMPP default password empty
+    MYSQL_DB = "railway"
 
 config = Config()
