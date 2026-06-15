@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan to Pay - CampusCart</title>
+    
+    <style>
+        /* Modern UI Style */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Payment Card */
+        .container.small.center {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border-top: 8px solid #27ae60; /* Green theme for payment */
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Price Styling */
+        .price-display {
+            background-color: #f0fdf4;
+            color: #166534;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .price-display span {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-display strong {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        /* QR Code Box */
+        .qr-box {
+            width: 200px;
+            height: 200px;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .qr-box:hover {
+            transform: scale(1.05);
+            border-color: #27ae60;
+        }
+
+        /* Instructions */
+        .note {
+            font-size: 14px;
+            color: #7f8c8d;
+            line-height: 1.6;
+            background: #fff9db;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #f1e3a8;
+        }
+
+        /* Back Button style */
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container small center">
+    <h2>Scan to Pay</h2>
+
+    <div class="price-display">
+        <span>Payable Amount</span>
+        <strong>₹{{ product.price }}</strong>
+    </div>
+
+    <img src="{{ url_for('static', filename=qr_image) }}" 
+         alt="QR Code" class="qr-box">
+
+    <p class="note">
+        <strong>Note:</strong> After payment, please take a screenshot and contact the seller for confirmation.
+    </p>
+
+    <a href="javascript:history.back()" class="back-link">← Go Back</a>
+</div>
+
+</body>
+</html>

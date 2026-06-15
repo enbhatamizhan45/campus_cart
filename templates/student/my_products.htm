@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Products - CampusCart</title>
+    
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Topbar Style */
+        .topbar {
+            background-color: #ffffff;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .topbar a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .topbar a:hover {
+            background-color: #f0f7ff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 24px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+
+        /* Empty State */
+        .empty-msg {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+
+        /* Table Design */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: #f1f4f8;
+            color: #2c3e50;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        /* Assuming status values might be Approved, Pending, or Sold */
+        .status-approved { background: #e1f7ec; color: #219653; }
+        .status-pending { background: #fff4e5; color: #d68910; }
+        .status-sold { background: #f2f2f2; color: #7f8c8d; }
+
+        /* Action Links as Buttons */
+        .action-links a {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-right: 5px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-edit { background: #3498db; color: white; }
+        .btn-sold { background: #27ae60; color: white; }
+        .btn-delete { background: #e74c3c; color: white; }
+
+        .action-links a:hover {
+            opacity: 0.8;
+            transform: translateY(-1px);
+        }
+
+        .btn-upload {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { margin: 10px; padding: 15px; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="/student/dashboard">← Dashboard</a>
+    <a href="/student/logout" style="color: #e74c3c;">Logout</a>
+</div>
+
+<div class="container">
+    <h2>My Uploaded Products</h2>
+
+    {% if my_products|length == 0 %}
+        <div class="empty-msg">
+            <p>No products uploaded yet. Start selling today!</p>
+            <a href="/student/upload" class="btn-upload">Upload Your First Product</a>
+        </div>
+    {% else %}
+    <table>
+        <thead>
+            <tr>
+                <th>Product Title</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in my_products %}
+            <tr>
+                <td><strong>{{ p.title }}</strong></td>
+                <td style="color: #27ae60; font-weight: bold;">₹{{ p.price }}</td>
+                <td>
+                    <span class="status-badge 
+                        {% if p.status == 'Approved' %}status-approved
+                        {% elif p.status == 'Pending' %}status-pending
+                        {% else %}status-sold{% endif %}">
+                        {{ p.status }}
+                    </span>
+                </td>
+                <td class="action-links" style="text-align: center;">
+                    <a href="/student/product/edit/{{ p.product_id }}" class="btn-edit">Edit</a>
+                    <a href="/student/product/sold/{{ p.product_id }}" class="btn-sold">Mark Sold</a>
+                    <a href="/student/product/delete/{{ p.product_id }}" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

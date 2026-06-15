@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.title }} - CampusCart</title>
+    
+    <style>
+        /* Modern Setup */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Topbar */
+        .topbar {
+            background-color: #ffffff;
+            padding: 15px 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .topbar a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        /* Left Side: Image */
+        .product-image-section {
+            flex: 1;
+            min-width: 350px;
+        }
+
+        .product-img-large {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            object-fit: cover;
+            max-height: 500px;
+        }
+
+        /* Right Side: Details */
+        .product-info-section {
+            flex: 1.2;
+            min-width: 350px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #e1f0ff;
+            color: #3498db;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .price-text {
+            font-size: 32px;
+            font-weight: 800;
+            color: #27ae60;
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .details-grid p {
+            margin: 12px 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .details-grid b {
+            color: #7f8c8d;
+            width: 120px;
+            display: inline-block;
+        }
+
+        /* Buttons Styling */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background-color: #eee;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                flex-direction: column;
+            }
+            .product-image-section, .product-info-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <a href="/user/dashboard">← Back to Marketplace</a>
+</div>
+
+<div class="container">
+    <div class="product-image-section">
+        <img src="/static/uploads/product_images/{{ product.image_path }}" class="product-img-large" alt="Product Image">
+    </div>
+
+    <div class="product-info-section">
+        <span class="category-badge">{{ product.category_name }}</span>
+        <h2>{{ product.title }}</h2>
+        
+        <div class="price-text">₹{{ product.price }}</div>
+
+        <div class="details-grid">
+            <p><b>Description:</b> {{ product.description }}</p>
+            <p><b>Seller Name:</b> {{ product.seller_name }}</p>
+            <p><b>Phone:</b> {{ product.seller_phone }}</p>
+        </div>
+
+        <div class="btn-group">
+            <a href="/user/buy/{{ product.product_id }}" class="btn btn-primary">Buy Now</a>
+            <a href="/user/contact/{{ product.product_id }}" class="btn btn-secondary">Contact Seller</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

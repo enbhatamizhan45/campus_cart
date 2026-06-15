@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCart - Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Modern UI Reset */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* Glassmorphism Effect Container */
+        .container-box {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 1000px;
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: -webkit-linear-gradient(#667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        /* Flexbox Grid */
+        .card-grid {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* Role Cards */
+        .card {
+            background: #ffffff;
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            padding: 30px 20px;
+            border-radius: 20px;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .card h2 {
+            margin-bottom: 25px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* Button Styling */
+        .btn {
+            display: block;
+            padding: 12px;
+            margin: 12px auto;
+            width: 85%;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.2);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+            transform: scale(1.02);
+        }
+
+        /* Secondary Button (Register) */
+        .btn.secondary {
+            background: transparent;
+            color: #764ba2;
+            border: 2px solid #764ba2;
+            box-shadow: none;
+        }
+
+        .btn.secondary:hover {
+            background: #764ba2;
+            color: #fff;
+        }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 768px) {
+            .container-box {
+                padding: 40px 20px;
+                margin: 20px;
+            }
+            .card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-box">
+        <h1>CampusCart</h1>
+        <p>The Ultimate Student Marketplace. Please select your role to continue.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <h2>Admin Panel</h2>
+                <a href="/admin/login" class="btn">Login</a>
+                
+            </div>
+
+            <div class="card">
+                <h2>Student (Seller)</h2>
+                <a href="/student/login" class="btn">Login</a>
+                <a href="/student/register" class="btn secondary">Register</a>
+            </div>
+
+            <div class="card">
+                <h2>User (Buyer)</h2>
+                <a href="/user/login" class="btn">Login</a>
+                <a href="/user/register" class="btn secondary">Register</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

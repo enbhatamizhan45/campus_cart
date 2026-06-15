@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Campus Cart Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Segoe UI;background:#f4f7f6;margin:0}
+.topbar{background:#2c3e50;color:white;padding:15px 30px;display:flex;justify-content:space-between}
+.container{max-width:1100px;margin:auto;padding:20px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{padding:25px;border-radius:15px;color:white;text-align:center;transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.gradient1{background:linear-gradient(135deg,#667eea,#764ba2)}
+.gradient2{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.gradient3{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+.gradient4{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+.gradient5{background:linear-gradient(135deg,#fa709a,#fee140)}
+.gradient6{background:linear-gradient(135deg,#30cfd0,#330867)}
+.links{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:12px 20px;background:#3498db;color:white;text-decoration:none;border-radius:8px}
+.chartbox{background:white;padding:20px;border-radius:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="topbar"><span>Welcome, {{ session.admin_name }}</span><a href="/admin/logout" style="color:white">Logout</a></div>
+<div class="container">
+<h2>Analytics Dashboard</h2>
+<div class="card-grid">
+<div class="card gradient1"><h3>Total Students</h3><h1>{{ stats.students }}</h1></div>
+<div class="card gradient2"><h3>Total Categories</h3><h1>{{ stats.categories }}</h1></div>
+<div class="card gradient3"><h3>Total Products</h3><h1>{{ stats.products }}</h1></div>
+<div class="card gradient4"><h3>Approved</h3><h1>{{ stats.approved }}</h1></div>
+<div class="card gradient5"><h3>Pending</h3><h1>{{ stats.pending }}</h1></div>
+<div class="card gradient6"><h3>Sold</h3><h1>{{ stats.sold }}</h1></div>
+</div>
+
+<div class="chartbox"><canvas id="categoryChart"></canvas></div>
+
+<div class="links">
+<a href="/admin/students" class="btn">Manage Students</a>
+<a href="/admin/products/pending" class="btn">Approve Products</a>
+<a href="/admin/categories" class="btn">Manage Categories</a>
+</div>
+</div>
+
+<script>
+new Chart(document.getElementById('categoryChart'),{
+type:'bar',
+data:{
+labels:[{% for item in stats.category_stats %}"{{ item.category_name }}",{% endfor %}],
+datasets:[{label:'Products by Category',data:[{% for item in stats.category_stats %}{{ item.total }},{% endfor %}]}]
+}});
+</script>
+</body>
+</html>

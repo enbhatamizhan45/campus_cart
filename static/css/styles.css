@@ -1,0 +1,276 @@
+/* ============ GLOBAL RESET ============ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4a90e2, #9013fe);
+    color: #222;
+    min-height: 100vh;
+}
+
+/* Global Links */
+a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* ============ WHITE CONTAINER BOX ============ */
+.container-box,
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+
+.container.small {
+    max-width: 500px;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ============ TOP BAR ============ */
+.topbar {
+    background: #1f2933;
+    color: #ffffff;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar a {
+    color: #ffffff;
+    margin-left: 15px;
+    font-weight: 500;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+.logout-btn:hover {
+    background: #c0392b;
+}
+
+/* ============ HEADINGS ============ */
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+h2, h3 {
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* ============ CARDS (index + admin + products) ============ */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #f9fafb;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+}
+
+.card h2, 
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+/* ============ IMAGES (products) ============ */
+.product-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.product-img-large {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.qr-img {
+    width: 230px;
+    height: 230px;
+    object-fit: contain;
+    margin: 15px 0;
+}
+
+/* ============ FORMS ============ */
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccd3e0;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px rgba(74,144,226,0.25);
+}
+
+textarea {
+    min-height: 100px;
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 12px;
+    background: #4a90e2;
+    color: #fff;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.25s;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: #357ab8;
+}
+
+.btn.secondary {
+    background: #6c757d;
+}
+.btn.secondary:hover {
+    background: #5f656c;
+}
+
+.btn.large {
+    padding: 12px 22px;
+    font-size: 15px;
+    width: 260px;
+}
+
+.btn.danger {
+    background: #d9534f;
+}
+.btn.danger:hover {
+    background: #c9302c;
+}
+
+/* ============ TABLES ============ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+table th,
+table td {
+    padding: 10px;
+    border: 1px solid #e7e9ee;
+}
+
+table th {
+    background: #f1f3f8;
+    font-weight: 600;
+}
+
+/* Filter form (user dashboard) */
+.filter-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.filter-form > * {
+    flex: 1;
+}
+
+/* Flash Messages */
+.flash {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.flash.success {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+.flash.danger {
+    background: #f8d7da;
+    color: #842029;
+}
+.flash.info {
+    background: #cff4fc;
+    color: #055160;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 650px) {
+    .container,
+    .container-box {
+        margin: 20px;
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .btn.large {
+        width: 100%;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+}

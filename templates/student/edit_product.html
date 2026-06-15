@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - CampusCart</title>
+    
+    <style>
+        /* Modern Base Styles */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Topbar Styling */
+        .topbar {
+            background-color: #ffffff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .topbar a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .topbar a:hover {
+            background-color: #ebf5fb;
+        }
+
+        /* Container */
+        .container.small {
+            max-width: 550px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 15px;
+        }
+
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1.5px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* Button Styling */
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Optional: Back to Dashboard Link at bottom */
+        .footer-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .footer-link a {
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-link a:hover {
+            color: #333;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="/student/dashboard">← Back to Dashboard</a>
+    <a href="/student/logout" style="color: #e74c3c;">Logout</a>
+</div>
+
+<div class="container small">
+    <h2>Edit Product Details</h2>
+
+    <form method="POST">
+
+        <label>Product Title</label>
+        <input type="text" name="title" value="{{ product.title }}" placeholder="What are you selling?" required>
+
+        <label>Description</label>
+        <textarea name="description" placeholder="Describe the condition, age, etc." required>{{ product.description }}</textarea>
+
+        <label>Price (₹)</label>
+        <input type="number" name="price" step="0.01" value="{{ product.price }}" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            {% for c in categories %}
+            <option value="{{ c.category_id }}"
+                {% if c.category_id == product.category_id %}selected{% endif %}>
+                {{ c.category_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Contact Phone</label>
+        <input type="text" name="phone" value="{{ product.contact_phone }}" required>
+
+        <label>UPI ID for Payment</label>
+        <input type="text" name="upi_id" value="{{ product.upi_id }}" placeholder="example@upi" required>
+
+        <button type="submit" class="btn">Update Product</button>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

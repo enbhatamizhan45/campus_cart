@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Seller - CampusCart</title>
+    
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Contact Card */
+        .container.small {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 22px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Product Info Styling */
+        .info-box {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 5px;
+        }
+
+        .info-box p strong {
+            color: #2c3e50;
+        }
+
+        /* Price Highlight */
+        .price-tag {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Image Styling */
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+
+        /* Back Link/Button style */
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #2980b9;
+        }
+
+        /* Contact Badge */
+        .badge {
+            background: #e8f4fd;
+            color: #3498db;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container small">
+    <h2>Seller Contact Details</h2>
+
+    <div class="info-box">
+        <p><strong>Product:</strong> <span>{{ info.title }}</span></p>
+        <p><strong>Price:</strong> <span class="price-tag">₹{{ info.price }}</span></p>
+        <p><strong>Phone:</strong> <span class="badge">{{ info.contact_phone }}</span></p>
+        <p><strong>UPI ID:</strong> <span style="color: #8e44ad; font-weight: 500;">{{ info.upi_id }}</span></p>
+    </div>
+
+    <img src="{{ url_for('static', filename='uploads/product_images/' ~ info.image_path) }}"
+         class="product-img" alt="Product Image">
+
+    <br>
+    <a href="javascript:history.back()" class="back-btn">← Go Back</a>
+</div>
+
+</body>
+</html>

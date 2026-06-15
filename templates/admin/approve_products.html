@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approve Products</title>
+    
+    <style>
+        /* General Setup */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Topbar Style */
+        .topbar {
+            background-color: #1e3c72;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .topbar a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #1e3c72;
+            font-size: 28px;
+            margin-bottom: 30px;
+            border-left: 5px solid #1e3c72;
+            padding-left: 15px;
+        }
+
+        /* Grid Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Product Card */
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Image Styling */
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Card Content */
+        .card h3 {
+            margin: 15px;
+            font-size: 20px;
+            color: #2c3e50;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card p {
+            margin: 5px 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .card p strong {
+            color: #333;
+        }
+
+        /* Buttons Row */
+        .btn-row {
+            display: flex;
+            padding: 20px 15px;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .success {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Empty State (Optional) */
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            background: #fff;
+            border-radius: 10px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <a href="/admin/dashboard">← Back to Dashboard</a>
+    <a href="/admin/logout" style="background-color: #c0392b;">Logout</a>
+</div>
+
+<div class="container">
+    <h2>Pending Product Approval</h2>
+
+    <div class="card-grid">
+
+        {% for p in products %}
+        <div class="card">
+
+            <img src="{{ url_for('static', filename='uploads/product_images/' ~ p.image_path) }}" 
+                 class="product-img" alt="Product Image">
+
+            <h3>{{ p.title }}</h3>
+
+            <p><strong>Category:</strong> {{ p.category_name }}</p>
+            <p><strong>Uploaded By:</strong> {{ p.student_name }}</p>
+            <p><strong>Price:</strong> <span style="color: #27ae60; font-size: 18px; font-weight: bold;">₹{{ p.price }}</span></p>
+
+            <div class="btn-row">
+                <a href="/admin/product/approve/{{ p.product_id }}" class="btn success">Approve</a>
+                <a href="/admin/product/delete/{{ p.product_id }}" class="btn danger">Delete</a>
+            </div>
+
+        </div>
+        {% else %}
+        <div class="no-products">
+            <h3>No products pending for approval.</h3>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
